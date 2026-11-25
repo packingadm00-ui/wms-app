@@ -1,0 +1,81 @@
+
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* Tailwind CSS sources */
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/**/*.blade.php';
+
+/* WMS Global Design System */
+@theme {
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+    --color-primary-950: #172554;
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* WMS application background */
+.fi-body {
+    background-color: #f8fafc;
+}
+
+/* Main content */
+.fi-main {
+    background-color: #f8fafc;
+}
+
+/* Sidebar */
+.fi-sidebar {
+    border-right: 1px solid #e2e8f0;
+}
+
+/* Navigation items */
+.fi-sidebar-item-btn {
+    border-radius: 0.625rem;
+    transition: all 150ms ease;
+}
+
+/* Active navigation */
+.fi-sidebar-item-active .fi-sidebar-item-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+/* Sections and cards */
+.fi-section {
+    border-radius: 0.875rem;
+}
+
+/* Form fields */
+.fi-input-wrp {
+    border-radius: 0.625rem;
+}
+
+/* Buttons */
+.fi-btn {
+    border-radius: 0.625rem;
+}
+
+/* Dark mode */
+.dark .fi-body,
+.dark .fi-main {
+    background-color: #0f172a;
+}
+
+.dark .fi-sidebar {
+    border-right-color: #334155;
+}
+
+.dark .fi-sidebar-item-active .fi-sidebar-item-btn {
+    background-color: #1e3a8a;
+    color: #bfdbfe;
+}
