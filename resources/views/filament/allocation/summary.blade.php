@@ -28,14 +28,14 @@
 <div class="space-y-6">
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         @foreach ([
-            ['label' => 'Total Article', 'value' => $kpis['article_count'] ?? 0, 'hint' => 'Dalam dokumen ini'],
-            ['label' => 'Total PO', 'value' => $kpis['po_count'] ?? 0, 'hint' => 'PO yang memiliki alokasi'],
-            ['label' => 'Order Quantity', 'value' => $formatQty($kpis['order_quantity'] ?? 0), 'hint' => 'Order dari PO Detail terkait'],
-            ['label' => 'Current Allocation', 'value' => $formatQty($kpis['current_allocation_quantity'] ?? 0), 'hint' => 'Quantity dokumen ini'],
-            ['label' => 'Previous Posted', 'value' => $formatQty($kpis['previous_posted_quantity'] ?? 0), 'hint' => 'Alokasi Posted sebelumnya'],
-            ['label' => 'Remaining Order', 'value' => $formatQty($kpis['remaining_order_quantity'] ?? 0), 'hint' => 'Setelah alokasi sebelumnya + dokumen ini'],
-            ['label' => 'Production Assigned', 'value' => $formatQty($kpis['source_allocation_quantity'] ?? 0), 'hint' => 'Sumber produksi yang ditautkan ke dokumen'],
-            ['label' => 'Available on Sources', 'value' => $formatQty($kpis['source_available_quantity'] ?? 0), 'hint' => 'Sisa dari receipt yang digunakan dokumen'],
+            ['label' => 'Total Article', 'value' => $kpis['article_count'] ?? 0, 'hint' => 'In this document'],
+            ['label' => 'Total PO', 'value' => $kpis['po_count'] ?? 0, 'hint' => 'PO with an allocation'],
+            ['label' => 'Order Quantity', 'value' => $formatQty($kpis['order_quantity'] ?? 0), 'hint' => 'Order from the related PO details'],
+            ['label' => 'Current Allocation', 'value' => $formatQty($kpis['current_allocation_quantity'] ?? 0), 'hint' => 'Quantity of this document'],
+            ['label' => 'Previous Posted', 'value' => $formatQty($kpis['previous_posted_quantity'] ?? 0), 'hint' => 'Allocation Posted earlier'],
+            ['label' => 'Remaining Order', 'value' => $formatQty($kpis['remaining_order_quantity'] ?? 0), 'hint' => 'After the previous allocation + this document'],
+            ['label' => 'Production Assigned', 'value' => $formatQty($kpis['source_allocation_quantity'] ?? 0), 'hint' => 'The production source attached to the document'],
+            ['label' => 'Available on Sources', 'value' => $formatQty($kpis['source_available_quantity'] ?? 0), 'hint' => 'The remaining part of the receipt used for documents'],
         ] as $card)
             <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900">
                 <div class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $card['label'] }}</div>
@@ -49,7 +49,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h3 class="text-sm font-semibold text-gray-950 dark:text-white">Document Fulfillment</h3>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Previous Posted + Current Allocation dibandingkan dengan Order Quantity</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Previous Posted + Current Allocation compared with Order Quantity</p>
             </div>
             <div class="text-xl font-semibold tabular-nums text-gray-950 dark:text-white">
                 {{ number_format((float) ($kpis['fulfillment_percentage'] ?? 0), 1, ',', '.') }}%
@@ -62,7 +62,7 @@
             ></div>
         </div>
         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-            Persentase dapat melebihi 100% jika terdapat data lama yang perlu diperiksa. Validasi order tetap menjadi batas wajib saat Save dan Post.
+            The percentage can exceed 100% if there is old data that needs to be checked. Order validation still remains a required limit when saving and posting.
         </p>
     </div>
 
@@ -71,28 +71,28 @@
             <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-200">Items requiring attention</h3>
             <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-900 dark:text-amber-100">
                 @foreach (($validations['order_exceeded'] ?? collect()) as $row)
-                    <li>{{ $row->po_number }} — {{ $row->item_code }} / Size {{ $row->size }}: melebihi order {{ $formatQty($row->total_after_current_document - $row->order_quantity) }} pasang.</li>
+                    <li>{{ $row->po_number }} — {{ $row->item_code }} / Size {{ $row->size }}: exceeding the order {{ $formatQty($row->total_after_current_document - $row->order_quantity) }} pairs.</li>
                 @endforeach
                 @foreach (($validations['source_shortage'] ?? collect()) as $row)
-                    <li>{{ $row->receipt_number }} — {{ $row->item_code }} / Size {{ $row->size }}: sumber produksi kurang {{ $formatQty($row->draft_source_shortage) }} pasang.</li>
+                    <li>{{ $row->receipt_number }} — {{ $row->item_code }} / Size {{ $row->size }}: production resources are lacking {{ $formatQty($row->draft_source_shortage) }} pairs.</li>
                 @endforeach
             </ul>
         </div>
     @else
         <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200">
-            Tidak ditemukan kelebihan order atau kekurangan pada sumber produksi yang ditautkan ke dokumen ini.
+            No overorders or shortages were found in the production sources linked to this document.
         </div>
     @endif
 
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
         <div class="border-b border-gray-200 px-4 py-3 dark:border-gray-700">
             <h3 class="text-sm font-semibold text-gray-950 dark:text-white">Allocation Detail Summary — Size Matrix</h3>
-            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Rincian quantity per PO, Article, dan Colour. Setiap ukuran ditampilkan sebagai kolom.</p>
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Quantity details per PO, Article, and Colour. Each size is shown as a column.</p>
         </div>
 
         @if ($details->isEmpty())
             <div class="p-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                Belum ada Allocation Detail pada dokumen ini.
+                There are no Allocation Details in this document yet.
             </div>
         @else
             <div class="space-y-5 bg-gray-50/70 p-3 dark:bg-gray-950/20">
@@ -181,12 +181,12 @@ Setiap matrix menggunakan size run tetap 28–47. Nilai 0 atau ukuran tanpa quan
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
         <div class="border-b border-gray-200 px-4 py-3 dark:border-gray-700">
             <h3 class="text-sm font-semibold text-gray-950 dark:text-white">Production Source Summary</h3>
-            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Receipt yang menjadi sumber allocation dokumen ini</p>
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">The receipt that is the source of this allocation document</p>
         </div>
 
         @if ($sources->isEmpty())
             <div class="p-8 text-center text-sm text-gray-500 dark:text-gray-400">
-                Belum ada Production Source yang ditautkan ke Allocation Detail.
+                No Production Source has been linked to the Allocation Detail yet.
             </div>
         @else
             <div class="overflow-x-auto">
@@ -237,6 +237,6 @@ Setiap matrix menggunakan size run tetap 28–47. Nilai 0 atau ukuran tanpa quan
     </div>
 
     <p class="text-xs text-gray-500 dark:text-gray-400">
-        Catatan: Priority Target merupakan panduan alokasi, bukan batas maksimum. Remaining Order dan ketersediaan sumber produksi tetap mengikuti validasi wajib saat Save dan Post.
+        Note: Priority Target is a guide for allocation, not a maximum limit. Remaining Orders and production resource availability still follow mandatory validation when Saving and Posting.
     </p>
 </div>

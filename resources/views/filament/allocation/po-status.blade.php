@@ -39,7 +39,7 @@
             @foreach ($purchaseOrders as $purchaseOrder)
                 @if ($activePoId === (int) $purchaseOrder->id)
                 <section class="space-y-4">
-                    <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
                         <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
                             <p class="text-xs text-gray-500">PO Number</p>
                             <p class="mt-1 font-semibold">{{ $purchaseOrder->po_number }}</p>
@@ -49,6 +49,20 @@
                             <p class="mt-1 font-semibold">
                                 {{ $purchaseOrder->customer?->customer_name ?? '-' }}
                             </p>
+                        </div>
+                        <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
+                            <p class="text-xs text-gray-500">Month Order</p>
+                            @php
+                                $rawOrderMonth = trim((string) ($purchaseOrder->order_month ?? ''));
+                                $monthNumber = is_numeric($rawOrderMonth)
+                                    ? (int) $rawOrderMonth
+                                    : (int) (\Illuminate\Support\Carbon::parse('1 ' . $rawOrderMonth . ' 2000')->format('n'));
+                                $monthLabel = $monthNumber >= 1 && $monthNumber <= 12
+                                    ? strtoupper(\Illuminate\Support\Carbon::create(2000, $monthNumber, 1)->format('M'))
+                                    : strtoupper(substr($rawOrderMonth, 0, 3));
+                                $monthOrderLabel = trim($monthLabel . ' ' . (string) ($purchaseOrder->order_year ?? ''));
+                            @endphp
+                            <p class="mt-1 font-semibold">{{ $monthOrderLabel !== '' ? $monthOrderLabel : '-' }}</p>
                         </div>
                         <div class="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
                             <p class="text-xs text-gray-500">Category</p>
@@ -283,15 +297,12 @@
                                             <td class="px-1 py-2">
                                                 @if ($detail)
                                                     <input
+                                                        wire:key="allocation-input-{{ $selectedArticleId }}-{{ $purchaseOrder->id }}-{{ $detail->id }}"
                                                         type="number"
                                                         min="0"
                                                         step="1"
                                                         inputmode="numeric"
-                                                        wire:model.live.debounce.400ms="newAllocations.{{ $detail->id }}"
-                                                        @disabled(($allocationPreview[$detail->id]['status'] ?? null) === 'Completed')
-                                                        title="{{ (($allocationPreview[$detail->id]['status'] ?? null) === 'Completed') ? 'Priority targets completed' : 'Manual allocation input' }}"
-                                                        class="w-16 rounded-md border-gray-300 bg-white px-2 py-1 text-right text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 dark:border-gray-600 dark:bg-gray-900 dark:disabled:bg-gray-800"
-                                                        aria-label="New allocation size {{ $size }}"
+                                                        wire:model.live.debounce.400ms="newAllocations.{{ $detail->id }}"  
                                                     >
                                                 @else
                                                     <span class="block text-center text-gray-400">—</span>
@@ -344,7 +355,7 @@
                                     <tr class="bg-emerald-50/60 dark:bg-emerald-950/20">
                                         <th class="sticky left-0 bg-emerald-50 px-3 py-3 text-left font-semibold dark:bg-emerald-950">
                                             <span class="block">Unallocated Production</span>
-                                            <span class="mt-1 block text-xs font-normal text-gray-500 dark:text-gray-400">Sisa stok setelah input seluruh PO terkait Article</span>
+                                            <span class="mt-1 block text-xs font-normal text-gray-500 dark:text-gray-400">Remaining stock after entering all POs related to the Article</span>
                                         </th>
                                         @foreach ($sizes as $size)
                                             @php $row = $previewRows->get($size); @endphp

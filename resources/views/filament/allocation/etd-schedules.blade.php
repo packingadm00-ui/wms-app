@@ -1,11 +1,11 @@
 <div class="space-y-4">
     @if (! $selectedArticleId)
         <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
-            Pilih Article terlebih dahulu pada tab Articles untuk melihat jadwal ETD dari Purchase Order terkait.
+            First, select an Article on the Articles tab to see the ETD schedule for the related Purchase Order.
         </div>
     @elseif ($etdSchedules->isEmpty())
         <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
-            Belum ada jadwal ETD untuk Article ini. Jadwal ETD tetap dibuat dan dikelola dari halaman Purchase Order.
+            There’s no ETD schedule for this article yet. The ETD schedule is still created and managed from the Purchase Order page.
         </div>
     @else
         <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
@@ -68,7 +68,7 @@
             </table>
         </div>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-            Informasi ini hanya untuk dilihat. Perubahan jadwal dan distribusi size dilakukan melalui Purchase Order.
+            This information is only for viewing. Schedule changes and size distribution are handled through the Purchase Order.
         </p>
     @endif
 </div>

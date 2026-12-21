@@ -230,7 +230,7 @@
             </x-slot>
 
             <x-slot name="description">
-                Scan barcode atau input Barcode
+                Scan the barcode or type in the barcode
             </x-slot>
 
             <form wire:submit.prevent="scanItem" class="space-y-4">
@@ -243,7 +243,7 @@
                         type="text"
                         wire:model="barcode"
                         wire:keydown.enter.prevent="scanItem"
-                        placeholder="Scan barcode atau ketik Item Code"
+                        placeholder="Scan the barcode or type in the barcode"
                         autofocus
                         class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 dark:border-gray-700 dark:bg-gray-900"
                     >
@@ -305,7 +305,7 @@
                 </h3>
 
                 <p class="text-sm text-gray-500">
-                    Receipt sudah Posted. Aktivitas scanning dan input manual telah dikunci.
+                    The receipt's been posted. Scanning and manual input are now locked.
                 </p>
             </div>
         </div>
@@ -321,7 +321,7 @@
     </x-slot>
 
     <x-slot name="description">
-        Akumulasi hasil scanning berdasarkan Brand, Item, Colour, Article, dan Size.
+        Accumulation of scanning results based on Brand, Item, Colour, Article, and Size.
     </x-slot>
 
     @php
@@ -386,7 +386,7 @@
                         <tr>
                             <td colspan="{{ 5 + count($sizes) }}"
                                 class="border p-4 text-center text-gray-500">
-                                Belum ada hasil scanning.
+                                No scanning results yet.
                             </td>
                         </tr>
                     @endforelse
@@ -424,7 +424,7 @@
     </x-slot>
 
     <x-slot name="description">
-        Setiap barcode yang dipindai dicatat sebagai satu transaksi.
+        Every barcode that's scanned is recorded as a transaction.
     </x-slot>
 
     @php
@@ -467,7 +467,7 @@
                 @empty
                     <tr>
                         <td colspan="10" class="border p-4 text-center text-gray-500">
-                            Belum ada riwayat scanning.
+                            No scanning history yet.
                         </td>
                     </tr>
                 @endforelse

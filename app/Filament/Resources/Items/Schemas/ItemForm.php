@@ -115,7 +115,7 @@ class ItemForm
                 ->required()
                 ->visibleOn('create')
                 ->helperText(
-                    'Semua ukuran otomatis terpilih. Hilangkan centang pada ukuran yang tidak ingin dibuat.'
+                    'All sizes are automatically selected. Uncheck the sizes you do not want to created.'
                 ),
 
             Select::make('size')

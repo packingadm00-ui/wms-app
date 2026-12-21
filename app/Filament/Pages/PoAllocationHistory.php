@@ -14,6 +14,15 @@ use Filament\Pages\Page;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Illuminate\Database\Eloquent\Builder;
+use App\Services\AllocationService;
+use Filament\Actions\BulkAction;
+use Filament\Tables\Enums\ToolbarActionPosition;;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Filament\Notifications\Notification;
+use App\Exports\AllocationDocumentExport;
+use Filament\Actions\Action;
+use Maatwebsite\Excel\Facades\Excel;
 
 class PoAllocationHistory extends Page implements HasTable
 {
@@ -40,6 +49,7 @@ class PoAllocationHistory extends Page implements HasTable
                 AllocationDocument::query()
                     
             )
+
             ->columns([
                 
                 TextColumn::make('allocation_number')
@@ -161,6 +171,25 @@ class PoAllocationHistory extends Page implements HasTable
                     ->placeholder('-')
                     ->toggleable(),
             ])
+            ->recordActions([
+                Action::make('export')
+                    ->label('Export Excel')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('success')
+                    ->action(function (AllocationDocument $record) {
+                        $fileName = 'Allocation-' .
+                            preg_replace(
+                                '/[^A-Za-z0-9_-]/',
+                                '-',
+                                $record->allocation_number
+                            ) . '.xlsx';
+
+                        return Excel::download(
+                            new AllocationDocumentExport($record),
+                            $fileName
+                        );
+                    }),
+            ])
             ->filters([
                 Filter::make('posted_date')
                     ->label('Posted Date')
@@ -263,9 +292,45 @@ class PoAllocationHistory extends Page implements HasTable
                     }),
             ])
             ->defaultSort('posted_at', 'desc')
-            ->paginated([10, 25, 50, 100]);
-        
-        
+            ->paginated([10, 25, 50, 100])
+
+        ->toolbarActions([
+            BulkAction::make('permanentDelete')
+                ->label('Permanent Delete')
+                ->icon('heroicon-o-trash')
+                ->color('danger')
+                ->requiresConfirmation()
+                ->modalHeading('Permanently Delete Allocation Documents')
+                ->modalDescription(
+                    'This action cannot be undone. Only Allocation Documents with Deleted status can be permanently deleted.'
+                )
+                ->modalSubmitActionLabel('Yes, permanently delete')
+                ->visible(fn (): bool => auth()->user()?->isAdmin() ?? false)
+                ->action(function (
+                    Collection $records,
+                    AllocationService $allocationService
+                ): void {
+                    DB::transaction(function () use (
+                        $records,
+                        $allocationService
+                    ) {
+                        foreach ($records as $record) {
+                            $allocationService->permanentlyDeleteAllocation(
+                                $record
+                            );
+                        }
+                    });
+
+                    Notification::make()
+                        ->title('Permanent Delete Successful')
+                        ->body(
+                            $records->count() . ' allocation document(s) permanently deleted.'
+                        )
+                        ->success()
+                        ->send();
+                }),
+        ]);
+
     }
     
 }

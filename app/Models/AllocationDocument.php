@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class AllocationDocument extends Model
 {
@@ -58,6 +59,11 @@ class AllocationDocument extends Model
     public function details(): HasMany
     {
         return $this->hasMany(AllocationDetail::class);
+    }
+
+    public function inspectionDocument(): HasOne
+    {
+        return $this->hasOne(InspectionDocument::class);
     }
 
     public function rules(): HasMany

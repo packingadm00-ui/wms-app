@@ -1034,19 +1034,68 @@ class EditAllocationDocument extends EditRecord
         return $saved !== $entered;
     }
 
+    
     protected function saveManualAllocations(
         AllocationDocument $record,
         AllocationService $service
     ): void {
         $purchaseOrders = $this->getPurchaseOrdersForSelectedArticle();
 
+        // Kumpulkan hanya PO Detail milik Article aktif.
+        $validDetailIds = $purchaseOrders
+            ->flatMap(fn ($purchaseOrder) =>
+                $purchaseOrder->details->pluck('id')
+            )
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->flip();
+
+        // Buang input tertinggal dari Article lain.
+        $allocations = collect($this->newAllocations)
+            ->filter(fn ($quantity, $detailId) =>
+                $validDetailIds->has((int) $detailId)
+            )
+            ->mapWithKeys(fn ($quantity, $detailId) => [
+                (int) $detailId => max(0, (int) $quantity),
+            ])
+            ->all();
+
         $service->saveManualAllocations(
             $record,
             (int) $this->selectedArticleId,
-            $purchaseOrders->pluck('id')->map(fn ($id) => (int) $id)->all(),
-            $this->newAllocations
+            $purchaseOrders->pluck('id')
+                ->map(fn ($id) => (int) $id)
+                ->all(),
+            $allocations
         );
+
+        $this->newAllocations = $allocations;
     }
+
+
+
+    public function updatedNewAllocations($value, $key): void
+    {
+        $detailId = (int) $key;
+
+        if ($this->selectedArticleId === null || $detailId <= 0) {
+            unset($this->newAllocations[$key]);
+            return;
+        }
+
+        // Tolak update input yang berasal dari Article sebelumnya.
+        $belongsToSelectedArticle = \App\Models\PurchaseOrderDetail::query()
+            ->whereKey($detailId)
+            ->whereHas('item', fn ($query) =>
+                $query->where('article_id', $this->selectedArticleId)
+            )
+            ->exists();
+
+        if (! $belongsToSelectedArticle) {
+            unset($this->newAllocations[$key]);
+        }
+    }
+
 
     public function openPoStatusForArticle(int $articleId): void
     {

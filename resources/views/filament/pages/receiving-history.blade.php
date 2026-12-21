@@ -6,7 +6,7 @@
         </x-slot>
 
         <x-slot name="description">
-            Riwayat seluruh Production Receipt yang pernah dibuat.
+            History of all Production Receipts that have ever been made.
         </x-slot>
 
         {{ $this->table }}

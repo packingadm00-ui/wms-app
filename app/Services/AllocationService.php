@@ -1950,6 +1950,7 @@ public function saveAllocationDetail(
                 );
             }
 
+            
             // Load only PO details belonging to the selected Article and the POs
             // currently shown by PO Status.
             $poDetails = PurchaseOrderDetail::query()
@@ -2508,6 +2509,11 @@ public function saveAllocationDetail(
                 'posted_at' => now(),
             ]);
 
+            // Allocation Posted adds stock to Ready to Inspection.
+            // The source-keyed ledger sync is idempotent within this transaction.
+            app(\App\Services\StockLedgerService::class)
+                ->syncPostedAllocation($lockedDocument);
+
             DB::table('allocation_audits')->insert([
                 'allocation_document_id' => $lockedDocument->id,
                 'action' => 'Posted',
@@ -2899,6 +2905,38 @@ public function saveAllocationDetail(
             ]);
         });
     }
+    public function permanentlyDeleteAllocation(
+        AllocationDocument $document
+    ): void {
+        $user = auth()->user();
 
+        if(!$user || !$user->isAdmin()) {
+            throw new \RuntimeException('Only Admin can permanently delete allocation documents.');
+        }
+        DB::transaction(function () use ($document) {
+            $lockedDocument = AllocationDocument::query()
+                ->whereKey($document->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedDocument->status !== 'Deleted') {
+                throw new \RuntimeException("Allocation {$lockedDocument->allocation_number} must have Deleted status before permanent deletion.");
+            }
+
+            $details = $lockedDocument->details()
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+            
+            foreach ($details as $detail) {
+                $detail->sources()->delete();
+                $detail->delete();
+            }
+            $lockedDocument->rules()->delete();
+            $lockedDocument->audits()->delete();
+            $lockedDocument->selectedPurchaseOrders()->detach();
+            $lockedDocument->delete();
+        });       
+    }   
 }
 

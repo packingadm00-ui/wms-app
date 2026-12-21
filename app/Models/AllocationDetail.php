@@ -37,6 +37,11 @@ class AllocationDetail extends Model
         return $this->belongsTo(Item::class);
     }
 
+    public function inspectionDetail(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(InspectionDetail::class);
+    }
+
     public function sources(): HasMany
     {
         return $this->hasMany(AllocationSource::class);

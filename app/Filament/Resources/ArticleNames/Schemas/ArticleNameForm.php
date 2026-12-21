@@ -53,7 +53,7 @@ class ArticleNameForm
 
                         Textarea::make('description')
                             ->label('Description')
-                            ->placeholder('Keterangan produk')
+                            ->placeholder('Product Description')
                             ->rows(3)
                             ->columnSpanFull(),
                     ])

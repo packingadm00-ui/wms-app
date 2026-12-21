@@ -19,14 +19,14 @@ class LocationForm
                     ->schema([
                         TextInput::make('location_code')
                             ->label('Location Code')
-                            ->placeholder('Contoh: WH001')
+                            ->placeholder('Example: WH001')
                             ->required()
                             ->maxLength(50)
                             ->unique(ignoreRecord: true),
 
                         TextInput::make('location_name')
                             ->label('Location Name')
-                            ->placeholder('Contoh: Finished Goods Warehouse')
+                            ->placeholder('Example: Finished Goods Warehouse')
                             ->required()
                             ->maxLength(150),
 
@@ -45,7 +45,7 @@ class LocationForm
 
                         Textarea::make('description')
                             ->label('Description')
-                            ->placeholder('Keterangan lokasi warehouse')
+                            ->placeholder('Warehouse Location Description')
                             ->rows(3)
                             ->columnSpanFull(),
                     ])

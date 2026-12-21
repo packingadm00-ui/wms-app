@@ -20,14 +20,14 @@ class VehicleForm
                     ->schema([
                         TextInput::make('vehicle_code')
                             ->label('Vehicle Code')
-                            ->placeholder('Contoh: VH001')
+                            ->placeholder('Example: VH001')
                             ->required()
                             ->maxLength(50)
                             ->unique(ignoreRecord: true),
 
                         TextInput::make('plate_number')
                             ->label('Plate Number')
-                            ->placeholder('Contoh: B 1234 ABC')
+                            ->placeholder('Example: B 1234 ABC')
                             ->required()
                             ->maxLength(20)
                             ->unique(ignoreRecord: true),
@@ -74,7 +74,7 @@ class VehicleForm
                             ->label('Capacity')
                             ->numeric()
                             ->minValue(0)
-                            ->placeholder('Contoh: 5000'),
+                            ->placeholder('Example: 5000'),
 
                         Select::make('capacity_unit')
                             ->label('Capacity Unit')

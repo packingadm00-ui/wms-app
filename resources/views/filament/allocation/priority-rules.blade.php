@@ -2,8 +2,7 @@
     <div class="rounded-xl border border-primary-200 bg-primary-50 p-4 dark:border-primary-800 dark:bg-primary-950/30">
         <div class="font-semibold text-gray-950 dark:text-white">How Priority Rules work</div>
         <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-            Company Default berlaku untuk dokumen baru. Custom Allocation mengubah snapshot khusus dokumen ini.
-            Perubahan Company Default tidak mengubah snapshot dokumen yang sudah dibuat.
+            Company Default applies to new documents. Custom Allocation tweaks the snapshot for this specific document. Changing Company Default won’t affect snapshots of documents that are already made.
         </p>
     </div>
 
@@ -11,7 +10,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h3 class="font-semibold text-gray-950 dark:text-white">Company Default</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Aturan perusahaan yang akan digunakan sebagai default dokumen baru.</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">The company rules that will be used as the default for new documents.</p>
             </div>
             <div class="flex gap-2">
                 <x-filament::button size="sm" color="gray" icon="heroicon-o-plus" wire:click="addCompanyDefaultRule">
@@ -79,7 +78,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h3 class="font-semibold text-gray-950 dark:text-white">Custom Allocation</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Aturan snapshot untuk dokumen Allocation ini saja.</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Snapshot rules for this Allocation document only.</p>
             </div>
             @if ($canEditCustomRules)
                 <div class="flex flex-wrap gap-2">
